@@ -17,7 +17,13 @@
 <div class="head"><div><h2>Compare policy options</h2><p>Set the relative importance of each criterion. Score each option from 0 (least preferred) to 5 (most preferred).</p></div><div><label class="label" for="scenario">Learning case</label><select id="scenario"><option value="flood">Municipal flood resilience</option><option value="education">Education service delivery</option></select></div></div>
 <div class="actions"><button class="secondary" id="addOption">+ Option</button><button class="secondary" id="addCriterion">+ Criterion</button><button class="secondary" id="equal">Equal weights</button><button class="secondary" id="reset">Reset example</button></div>
 <div class="scroll"><table id="matrixTable" aria-label="Editable decision matrix"></table></div>
-<div class="result grid"><div><h3>Weighted ranking</h3><div id="overview" aria-live="polite"></div><div id="bars"></div></div><div><h3>Interpretation</h3><p>A score reflects the criteria, weights and ratings entered — not a proven effect or a final policy recommendation.</p><p>Change one weight at a time to see whether the leading option is robust. Review minimum legal, ethical and service requirements separately.</p><div class="actions"><button id="downloadMatrix">Download assessment CSV</button></div><p class="small">The export includes each option's criteria, scores, weights and ranking.</p></div></div>
+<label class="label" for="evidence">Sources and reasons for scores</label>
+<textarea id="evidence" rows="4" style="width:100%"></textarea>
+<div class="actions">
+<button id="save">Save work</button>
+<input type="file" id="load" accept=".json" aria-label="Load saved work">
+</div>
+ <div class="result grid"><div><h3>Weighted ranking</h3><div id="overview" aria-live="polite"></div><div id="bars"></div></div><div><h3>Interpretation</h3><p>A score reflects the criteria, weights and ratings entered — not a proven effect or a final policy recommendation.</p><p>Change one weight at a time to see whether the leading option is robust. Review minimum legal, ethical and service requirements separately.</p><div class="actions"><button id="downloadMatrix">Download assessment CSV</button></div><p class="small">The export includes each option's criteria, scores, weights and ranking.</p></div></div>
 </section>
 <section class="panel" id="monitor">
 <div class="head"><div><h2>Monitor indicator progress</h2><p>Compare the latest observation with a baseline and target using consistent units. Rising and falling targets are supported.</p></div><div class="actions"><button class="secondary" id="addIndicator">+ Indicator</button><button class="secondary" id="downloadMonitor">Download CSV</button></div></div>
@@ -35,7 +41,7 @@ const cases={
  education:{criteria:["Learning access","Equity","Affordability","Feasibility"],weights:["35","30","20","15"],options:["After-school tutoring","Learning materials","Integrated support"],scores:[["4","3","3","4"],["3","3","5","5"],["5","5","2","3"]],indicators:[["Attendance rate","percent","70","90","81"],["Materials delivered","schools","10","30","25"],["Average travel time","minutes","45","30","35"]]}
 };
 let state, rankings=null, monitorResults=[];
-function loadCase(){state=JSON.parse(JSON.stringify(cases[E("scenario").value]));renderMatrix();renderIndicators();}
+function loadCase(){state=JSON.parse(JSON.stringify(cases[E("scenario").value]));renderMatrix();renderIndicators();E("evidence").value=state.evidence||"";}
 function field(value,label,type,callback){const el=make("input");el.type=type;el.value=value;el.setAttribute("aria-label",label);if(type==="number")el.step="any";el.addEventListener("input",()=>callback(el.value));return el;}
 function removeBtn(label,fn){const b=make("button","×","remove");b.type="button";b.setAttribute("aria-label",label);b.onclick=fn;return b;}
 function cell(row,el,header=false){const c=make(header?"th":"td");if(el instanceof Node)c.append(el);else c.textContent=el;row.append(c);return c;}
@@ -96,6 +102,20 @@ E("addIndicator").onclick=()=>{state.indicators.push(["New indicator "+(state.in
 E("downloadMatrix").onclick=()=>{if(!rankings)return;const rows=[["option","rank","weighted_score_out_of_5","criterion","weight","score"]];rankings.forEach(r=>state.criteria.forEach((c,j)=>rows.push([r.name,r.rank,r.score,c,numeric(state.weights[j]),numeric(state.scores[r.i][j])])));download(rows,"openpolicy-assessment.csv");};
 E("downloadMonitor").onclick=()=>download([["indicator","unit","baseline","target","actual","progress_percent","status"],...monitorResults],"openpolicy-monitoring.csv");
 loadCase();
+E("evidence").oninput=e=>state.evidence=e.target.value;
+E("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));
+  a.download="openpolicy.json";a.click();
+};
+E("load").onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());
+    if(![d.criteria,d.weights,d.options,d.scores,d.indicators].every(Array.isArray))throw 0;
+    state=d;renderMatrix();renderIndicators();
+    E("evidence").value=d.evidence||"";
+  }catch{alert("Not a valid saved file");}
+};
 </script>
 </body>
 </html>
