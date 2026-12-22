@@ -1,0 +1,5 @@
+indicator,unit,baseline,target,actual
+Warning coverage,percent,40,90,70
+Average response delay,hours,12,4,7
+Households trained,households,0,1000,600
+Shelters assessed,shelters,5,5,5

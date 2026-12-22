@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPolicy India | Policy Lab</title>
+<style>
+:root{--ink:#182c32;--muted:#48616a;--line:#dce4e4;--paper:#f4f7f6;--teal:#126657;--teal-dark:#0e5045;--white:#fff;--gold:#c38b35}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}header{background:#143b37;color:white;padding:22px max(24px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-weight:760;font-size:22px;letter-spacing:-.5px}.tag{color:#c9ded9;font-size:13px}header nav a{color:#ecf8f4;margin-right:16px;text-decoration:none;font-size:14px}main{max-width:1180px;margin:auto;padding:38px 24px 64px}.intro{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:end;margin-bottom:24px}h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0;letter-spacing:-1.8px}h2{font-size:24px;letter-spacing:-.5px;margin:0 0 8px}h3{font-size:15px;margin:0 0 8px}p{margin:8px 0;color:var(--muted)}.intro p{max-width:680px}.note{background:#e8f2ef;border-left:4px solid var(--teal);padding:12px 16px;font-size:14px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin:16px 0;box-shadow:0 4px 15px #143b3708}.head{display:flex;justify-content:space-between;align-items:start;gap:18px;flex-wrap:wrap}.label{display:block;color:var(--muted);font-size:13px;font-weight:650;margin-bottom:4px}input,select,button{font:inherit}input,select{border:1px solid #afc5c3;border-radius:6px;color:var(--ink);background:#fff;padding:8px 10px;min-width:0;width:100%}input[type=number]{min-width:76px}button{background:var(--teal);color:white;border:1px solid var(--teal);border-radius:6px;padding:9px 13px;font-weight:650;cursor:pointer;font-size:14px}button:hover{background:var(--teal-dark)}button.secondary{background:white;color:var(--teal)}button.secondary:hover{background:#e8f2ef}button.remove{padding:4px 9px;background:white;color:#8b3030;border-color:#e5c4c4;font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c38b35;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px;text-align:left}th{color:var(--muted);font-size:13px;font-weight:700;vertical-align:top}th,td{padding:9px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{min-width:180px}th input{font-weight:650}.weightRow{background:#f3f7f6}.result{margin-top:18px}.grid>div{min-width:0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.barLine{margin:14px 0}.barLabel{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:14px}.bar{height:12px;border-radius:8px;background:#e8efed;overflow:hidden;margin-top:6px}.fill{background:var(--teal);height:100%;border-radius:8px}.winner{padding:16px;border-radius:8px;background:#e8f2ef;color:var(--teal-dark);margin-bottom:12px;font-size:15px}.small{font-size:13px}.error{color:#9c2929;font-weight:650}.method{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.state{font-variant-numeric:tabular-nums;font-weight:700}.progress{color:var(--teal-dark)}.regressed{color:#9c2929}footer{max-width:1180px;margin:auto;padding:0 24px 30px;color:var(--muted);font-size:13px}code{background:#eef3f2;padding:2px 4px;border-radius:4px}@media(max-width:760px){.intro,.grid{grid-template-columns:1fr}.panel{padding:16px}main{padding:24px 14px 48px}header{padding:18px 14px}header nav{display:flex;gap:12px;flex-wrap:wrap}header nav a{margin:0}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">OpenPolicy India</div><div class="tag">Open toolkit for policy analysis</div></div><nav aria-label="Section navigation"><a href="#matrix">Decision matrix</a><a href="#monitor">Monitoring</a><a href="#method">Methods</a></nav></header>
+<main>
+<section class="intro"><div><h1>Policy analysis lab</h1><p>Compare policy alternatives with transparent criteria, test your assumptions, and track progress towards measurable targets.</p></div><div class="note">Start with a fictional learning example or replace the inputs with evidence you have permission to use. All calculations run locally in your browser.</div></section>
+<section class="panel" id="matrix">
+<div class="head"><div><h2>Compare policy options</h2><p>Set the relative importance of each criterion. Score each option from 0 (least preferred) to 5 (most preferred).</p></div><div><label class="label" for="scenario">Learning case</label><select id="scenario"><option value="flood">Municipal flood resilience</option><option value="education">Education service delivery</option></select></div></div>
+<div class="actions"><button class="secondary" id="addOption">+ Option</button><button class="secondary" id="addCriterion">+ Criterion</button><button class="secondary" id="equal">Equal weights</button><button class="secondary" id="reset">Reset example</button></div>
+<div class="scroll"><table id="matrixTable" aria-label="Editable decision matrix"></table></div>
+<div class="result grid"><div><h3>Weighted ranking</h3><div id="overview" aria-live="polite"></div><div id="bars"></div></div><div><h3>Interpretation</h3><p>A score reflects the criteria, weights and ratings entered — not a proven effect or a final policy recommendation.</p><p>Change one weight at a time to see whether the leading option is robust. Review minimum legal, ethical and service requirements separately.</p><div class="actions"><button id="downloadMatrix">Download assessment CSV</button></div><p class="small">The export includes each option's criteria, scores, weights and ranking.</p></div></div>
+</section>
+<section class="panel" id="monitor">
+<div class="head"><div><h2>Monitor indicator progress</h2><p>Compare the latest observation with a baseline and target using consistent units. Rising and falling targets are supported.</p></div><div class="actions"><button class="secondary" id="addIndicator">+ Indicator</button><button class="secondary" id="downloadMonitor">Download CSV</button></div></div>
+<div class="scroll"><table id="indicatorTable" aria-label="Editable indicator monitoring table"></table></div>
+<p class="small" id="monitorStatus" role="status">Progress is not capped at 100%. N/A means the baseline equals the target.</p>
+</section>
+<section class="panel" id="method"><h2>Calculation methods</h2><div class="grid"><div><h3>Decision matrix</h3><p>Weighted score = sum of (criterion weight × option score) ÷ sum of weights. All scores must be on the same 0–5 scale; all weights must be nonnegative with at least one positive.</p></div><div><h3>Monitoring progress</h3><p>Progress (%) = 100 × (actual − baseline) ÷ (target − baseline). This is a descriptive comparison of observations. A causal evaluation requires additional methods and evidence.</p></div></div><div class="method small">No information leaves this page. CSV downloads are generated from the inputs in your browser. The tool does not collect usage statistics.</div></section>
+</main><footer>OpenPolicy India · Initial release v0.1.0 · Fictional learning examples · MIT-licensed toolkit</footer>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const make = (tag, text, cls) => {const item=document.createElement(tag); if (text!==undefined) item.textContent=text; if(cls)item.className=cls; return item;};
+const cases={
+ flood:{criteria:["Effectiveness","Equity","Affordability","Feasibility"],weights:["35","25","20","20"],options:["Drainage upgrades","Community early warning","Integrated approach"],scores:[["4","3","2","3"],["3","4","5","4"],["5","5","2","2"]],indicators:[["Warning coverage","percent","40","90","70"],["Average response delay","hours","12","4","7"],["Households trained","households","0","1000","600"],["Shelters assessed","shelters","5","5","5"]]},
+ education:{criteria:["Learning access","Equity","Affordability","Feasibility"],weights:["35","30","20","15"],options:["After-school tutoring","Learning materials","Integrated support"],scores:[["4","3","3","4"],["3","3","5","5"],["5","5","2","3"]],indicators:[["Attendance rate","percent","70","90","81"],["Materials delivered","schools","10","30","25"],["Average travel time","minutes","45","30","35"]]}
+};
+let state, rankings=null, monitorResults=[];
+function loadCase(){state=JSON.parse(JSON.stringify(cases[E("scenario").value]));renderMatrix();renderIndicators();}
+function field(value,label,type,callback){const el=make("input");el.type=type;el.value=value;el.setAttribute("aria-label",label);if(type==="number")el.step="any";el.addEventListener("input",()=>callback(el.value));return el;}
+function removeBtn(label,fn){const b=make("button","×","remove");b.type="button";b.setAttribute("aria-label",label);b.onclick=fn;return b;}
+function cell(row,el,header=false){const c=make(header?"th":"td");if(el instanceof Node)c.append(el);else c.textContent=el;row.append(c);return c;}
+function renderMatrix(){
+ const t=E("matrixTable");t.replaceChildren();const head=make("thead"),body=make("tbody");t.append(head,body);
+ const r=make("tr");head.append(r);cell(r,"Policy option",true);
+ state.criteria.forEach((c,j)=>{const th=cell(r,field(c,"Criterion "+(j+1),"text",v=>{state.criteria[j]=v;calculate();}),true);if(state.criteria.length>1)th.append(removeBtn("Remove criterion "+(j+1),()=>{state.criteria.splice(j,1);state.weights.splice(j,1);state.scores.forEach(a=>a.splice(j,1));renderMatrix();}));});cell(r,"",true);
+ const w=make("tr",undefined,"weightRow");body.append(w);cell(w,"Relative weights");state.weights.forEach((v,j)=>cell(w,field(v,"Weight for criterion "+(j+1),"number",value=>{state.weights[j]=value;calculate();})));cell(w,"");
+ state.options.forEach((o,i)=>{const r=make("tr");body.append(r);cell(r,field(o,"Option "+(i+1),"text",v=>{state.options[i]=v;calculate();}));state.scores[i].forEach((s,j)=>cell(r,field(s,"Option "+(i+1)+", criterion "+(j+1)+" score","number",v=>{state.scores[i][j]=v;calculate();})));cell(r,state.options.length>1?removeBtn("Remove option "+(i+1),()=>{state.options.splice(i,1);state.scores.splice(i,1);renderMatrix();}):"");});
+ calculate();
+}
+function numeric(value){if(String(value).trim()==="")return NaN;return Number(value);}
+function calculate(){
+ let message="";const names=state.options.map(s=>s.trim()),criteria=state.criteria.map(s=>s.trim()),weights=state.weights.map(numeric),scores=state.scores.map(r=>r.map(numeric));
+ if(names.some(s=>!s)||criteria.some(s=>!s)||new Set(names).size!==names.length||new Set(criteria).size!==criteria.length)message="Give every option and criterion a unique, nonempty name.";
+ else if(weights.some(w=>!Number.isFinite(w)||w<0)||Math.max(...weights)<=0)message="Enter valid nonnegative weights, with at least one above zero.";
+ else if(scores.flat().some(v=>!Number.isFinite(v)||v<0||v>5))message="Every score must be between 0 and 5.";
+ const bars=E("bars"),overview=E("overview");bars.replaceChildren();overview.replaceChildren();E("downloadMatrix").disabled=Boolean(message);rankings=null;
+ if(message){overview.append(make("p",message,"error"));return;}
+ const max=Math.max(...weights),normal=weights.map(w=>w/max),total=normal.reduce((a,b)=>a+b,0);
+ rankings=names.map((name,i)=>({name,i,score:Math.round(scores[i].reduce((a,v,j)=>a+v*normal[j]/total,0)*1e6)/1e6})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
+ rankings.forEach((r,i)=>r.rank=i&&r.score===rankings[i-1].score?rankings[i-1].rank:i+1);
+ const tied=rankings.filter(r=>r.rank===1);
+ overview.append(make("div",tied.length===1?"Highest score: "+tied[0].name+" ("+tied[0].score.toFixed(3)+"/5)":"Joint highest score: "+tied.map(r=>r.name).join(", "),"winner"));
+ rankings.forEach(r=>{const line=make("div",undefined,"barLine"),label=make("div",undefined,"barLabel");label.append(make("span",r.rank+". "+r.name),make("span",r.score.toFixed(3)+" / 5","state"));const bar=make("div",undefined,"bar"),fill=make("div",undefined,"fill");fill.style.width=(r.score/5*100)+"%";bar.append(fill);line.append(label,bar);bars.append(line);});
+}
+function renderIndicators(){
+ const t=E("indicatorTable");t.replaceChildren();const head=make("thead"),body=make("tbody");t.append(head,body);const h=make("tr");head.append(h);["Indicator","Unit","Baseline","Target","Actual","Progress","Status",""].forEach(v=>cell(h,v,true));
+ state.indicators.forEach((row,i)=>{const tr=make("tr");body.append(tr);row.forEach((v,j)=>cell(tr,field(v,["Indicator name","Unit","Baseline","Target","Actual"][j]+" "+(i+1),j<2?"text":"number",x=>{state.indicators[i][j]=x;calculateIndicators();})));cell(tr,make("span",undefined,"state"));cell(tr,make("span"));cell(tr,removeBtn("Remove indicator "+(i+1),()=>{state.indicators.splice(i,1);renderIndicators();}));});calculateIndicators();
+}
+function calculateIndicators(){
+ const names=state.indicators.map(r=>r[0].trim());let valid=true;monitorResults=state.indicators.map((r,i)=>{
+ const [b,t,a]=r.slice(2).map(numeric);let progress=null,status="";
+ if(!names[i]||names.filter(n=>n===names[i]).length!==1||!r[1].trim()||![b,t,a].every(Number.isFinite)){valid=false;status="Invalid entry";}
+ else if(b===t)status="No change target";
+ else{const scale=Math.max(Math.abs(b),Math.abs(t),Math.abs(a)),den=t/scale-b/scale,p=((a/scale-b/scale)/den)*100;if(!Number.isFinite(p)||Math.abs(p)>Number.MAX_SAFE_INTEGER/1e6){valid=false;status="Out of range";}else{progress=Math.round(p*1e6)/1e6;status=progress>=100?"Target met":progress<0?"Regressed":"Below target";}}
+ const tr=E("indicatorTable").tBodies[0].rows[i];tr.cells[5].firstChild.textContent=progress===null?"N/A":progress.toFixed(1)+"%";tr.cells[6].firstChild.textContent=status;tr.cells[6].firstChild.className=status==="Regressed"||status==="Invalid entry"||status==="Out of range"?"regressed":"progress";
+ return [names[i],r[1].trim(),b,t,a,progress===null?"N/A":progress,status];});
+ E("downloadMonitor").disabled=!valid||!state.indicators.length;E("monitorStatus").textContent=valid?"Progress is not capped at 100%. N/A means the baseline equals the target.":"Correct invalid or duplicate indicators before exporting.";
+}
+function csvField(v){let s=String(v);if(typeof v==="string"&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function download(rows,name){const data=rows.map(r=>r.map(csvField).join(",")).join("\r\n")+"\r\n";const url=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));const a=make("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+E("scenario").onchange=loadCase;E("reset").onclick=loadCase;
+E("addOption").onclick=()=>{state.options.push("New option "+(state.options.length+1));state.scores.push(state.criteria.map(()=>"3"));renderMatrix();};
+E("addCriterion").onclick=()=>{state.criteria.push("New criterion "+(state.criteria.length+1));state.weights.push("10");state.scores.forEach(r=>r.push("3"));renderMatrix();};
+E("equal").onclick=()=>{state.weights=state.weights.map(()=>"1");renderMatrix();};
+E("addIndicator").onclick=()=>{state.indicators.push(["New indicator "+(state.indicators.length+1),"count","0","10","0"]);renderIndicators();};
+E("downloadMatrix").onclick=()=>{if(!rankings)return;const rows=[["option","rank","weighted_score_out_of_5","criterion","weight","score"]];rankings.forEach(r=>state.criteria.forEach((c,j)=>rows.push([r.name,r.rank,r.score,c,numeric(state.weights[j]),numeric(state.scores[r.i][j])])));download(rows,"openpolicy-assessment.csv");};
+E("downloadMonitor").onclick=()=>download([["indicator","unit","baseline","target","actual","progress_percent","status"],...monitorResults],"openpolicy-monitoring.csv");
+loadCase();
+</script>
+</body>
+</html>

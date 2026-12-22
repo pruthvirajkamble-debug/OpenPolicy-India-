@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this toolkit in your research or teaching, please cite the release."
+title: "OpenPolicy India"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: Kamble
+    given-names: Pruthviraj
+license: MIT
+keywords:
+  - public policy
+  - governance
+  - policy analysis
+  - open educational resources
+  - India
