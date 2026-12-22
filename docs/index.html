@@ -61,6 +61,16 @@ function calculate(){
  const tied=rankings.filter(r=>r.rank===1);
  overview.append(make("div",tied.length===1?"Highest score: "+tied[0].name+" ("+tied[0].score.toFixed(3)+"/5)":"Joint highest score: "+tied.map(r=>r.name).join(", "),"winner"));
  rankings.forEach(r=>{const line=make("div",undefined,"barLine"),label=make("div",undefined,"barLabel");label.append(make("span",r.rank+". "+r.name),make("span",r.score.toFixed(3)+" / 5","state"));const bar=make("div",undefined,"bar"),fill=make("div",undefined,"fill");fill.style.width=(r.score/5*100)+"%";bar.append(fill);line.append(label,bar);bars.append(line);});
+const flips=[];
+weights.forEach((w,k)=>[0.8,1.2].forEach(f=>{
+  const ws=weights.map((x,j)=>j===k?x*f:x);
+  const t=scores.map(r=>r.reduce((a,v,j)=>a+v*ws[j],0));
+  const top=Math.max(...t);
+  const lead=names.filter((n,i)=>top-t[i]<1e-9*top+1e-12);
+  if(lead.join()!==tied.map(r=>r.name).sort((a,b)=>names.indexOf(a)-names.indexOf(b)).join())
+    flips.push(criteria[k]+(f<1?" −20%":" +20%"));
+}));
+overview.append(make("p",flips.length?"Leader changes with: "+flips.join(", "):"Leader holds when any one weight moves ±20%.","small"));
 }
 function renderIndicators(){
  const t=E("indicatorTable");t.replaceChildren();const head=make("thead"),body=make("tbody");t.append(head,body);const h=make("tr");head.append(h);["Indicator","Unit","Baseline","Target","Actual","Progress","Status",""].forEach(v=>cell(h,v,true));
