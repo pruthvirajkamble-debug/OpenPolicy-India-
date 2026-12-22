@@ -17,7 +17,7 @@ class Element {
   click(){if(this.onclick&&!this.disabled)this.onclick();}
   remove(){}
 }
-const ids=["scenario","matrixTable","bars","overview","downloadMatrix","indicatorTable","downloadMonitor","monitorStatus","reset","addOption","addCriterion","equal","addIndicator"];
+const ids=["scenario","matrixTable","bars","overview","downloadMatrix","indicatorTable","downloadMonitor","monitorStatus","reset","addOption","addCriterion","equal","addIndicator","evidence","save","load"];
 const els=Object.fromEntries(ids.map(id=>[id,new Element("section")]));
 els.scenario.value="flood";
 const doc={getElementById:id=>els[id],createElement:tag=>new Element(tag),body:new Element("body")};
